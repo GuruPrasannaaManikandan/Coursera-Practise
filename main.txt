@@ -1,0 +1,127 @@
+## Git Checkout – Revision Notes
+
+### Definition
+
+`git checkout` is used to switch to another commit or branch and view the project as it existed at that point.
+
+---
+
+### Syntax
+
+```bash
+git checkout <commit-id>
+```
+
+Example:
+
+```bash
+git checkout d4e5f6
+```
+
+---
+
+### What Happens?
+
+Suppose history is:
+
+```text
+Commit A → Initial Project
+Commit B → Added BFS
+Commit C → Added DFS
+Commit D → Added Route Optimization
+```
+
+Current position:
+
+```text
+A → B → C → D
+            ↑
+          HEAD
+```
+
+After:
+
+```bash
+git checkout B
+```
+
+Git changes all project files to match Commit B.
+
+Example:
+
+Current file:
+
+```c
+printf("Route Optimization");
+```
+
+After checkout to B:
+
+```c
+printf("Hello World");
+```
+
+---
+
+### What Changes?
+
+✅ Working files change
+
+✅ Current position (HEAD) changes
+
+---
+
+### What Does NOT Change?
+
+❌ Commit history is not deleted
+
+❌ Existing commits remain intact
+
+History still exists:
+
+```text
+A → B → C → D
+```
+
+---
+
+### Purpose
+
+* View an older version of the project
+* Inspect previous commits
+* Switch between branches
+* Temporarily move to another point in history
+
+---
+
+### Important Note
+
+`git checkout` is **not** used to permanently undo changes.
+
+For undoing changes use:
+
+```bash
+git revert
+```
+
+or
+
+```bash
+git reset --hard
+```
+
+---
+
+### Memory Trick
+
+```text
+git checkout = Time Travel and View
+git revert   = Undo Safely
+git reset    = Go Back Permanently
+```
+
+---
+
+### One-Line Exam Answer
+
+**Git checkout is a command used to switch to a specific commit or branch and view the project as it existed at that point without deleting the commit history.**
